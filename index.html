@@ -10,7 +10,7 @@
 <meta property="og:image" content="img/web/logo-emblem.jpg">
 <link rel="icon" href="img/web/logo-emblem.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#f5a800;--gold2:#ffcf4d;--bg:#070707;--ink:#f7f2e7;--mut:#a89f8d;--line:rgba(245,168,0,.22)}
@@ -133,30 +133,81 @@ footer .sig{margin-top:18px;font-size:12.5px;letter-spacing:.4px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(min-width:760px){.giant{font-size:250px}.item img{width:92px;height:92px}}
+
+/* visual menu cards */
+.items-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);text-align:right;background:#100e09;padding:0}
+.card img{width:100%;aspect-ratio:1/.92;object-fit:cover}
+.card .shade{position:absolute;inset:auto 0 0 0;padding:44px 14px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.92) 62%)}
+.card h4{font-size:16.5px;font-weight:900;line-height:1.45;text-shadow:0 2px 10px #000}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.card .pr{font-size:20px;font-weight:900;color:var(--gold2)}
+.card .pr small{font-size:11px;color:#d8cfba}
+.card .plus{width:36px;height:36px;font-size:22px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.card .badge{position:absolute;top:12px;inset-inline-start:12px;z-index:2}
+@media(min-width:760px){.items-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== kx hero (Ehab's approved design) ===== */
+.kx-hero{position:relative;min-height:min(700px,92svh);display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:#07070a}
+.kx-hero__bg{position:absolute;inset:-6%;z-index:-2;background:#000}
+.kx-hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:.38;filter:saturate(1.1) contrast(1.12) brightness(.92);animation:kx-kb 26s ease-in-out infinite alternate}
+@keyframes kx-kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2.5%)}}
+.kx-hero__veil{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 90% 55% at 50% 30%,rgba(227,194,104,.14),transparent 65%),linear-gradient(180deg,rgba(7,7,10,.82),rgba(7,7,10,.35) 38%,rgba(7,7,10,.55) 68%,#070707 98%)}
+.kx-giant{position:absolute;top:11svh;left:50%;transform:translateX(-50%);font-family:'Aref Ruqaa',serif;font-size:36vw;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(248,230,174,.30);pointer-events:none;user-select:none;z-index:0}
+.kx-topbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.kx-brand{display:flex;align-items:center;gap:10px;font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:19px;line-height:1.15}
+.kx-brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid rgba(227,194,104,.4)}
+.kx-brand span{display:block;font-family:'IBM Plex Sans Arabic';color:#9c9384;font-size:10.5px;letter-spacing:.3em;font-weight:500}
+.kx-call{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(227,194,104,.35);background:rgba(255,255,255,.03);color:#f8e6ae;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;backdrop-filter:blur(6px);direction:ltr}
+.kx-body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 22px 6px}
+.kx-logo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:1px solid rgba(227,194,104,.35);filter:drop-shadow(0 12px 34px rgba(227,194,104,.32));animation:kx-float 7s ease-in-out infinite}
+@keyframes kx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.kx-word{width:min(92vw,560px);margin-top:14px;filter:drop-shadow(0 10px 34px rgba(0,0,0,.8))}
+.kx-title{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:clamp(44px,13.5vw,96px);line-height:1.05;margin-top:2px;background:linear-gradient(135deg,#f8e6ae,#e3c268 38%,#c39a3c 62%,#f2d99a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(227,194,104,.22))}
+.kx-latin{margin-top:8px;font-size:11px;letter-spacing:.42em;color:#e3c268;opacity:.75;font-weight:600}
+.kx-sub{margin-top:14px;font-size:15.5px;color:#cfc7b6;max-width:32ch;line-height:1.85;font-weight:600}
+.kx-cta{display:flex;gap:10px;margin-top:26px;width:100%;max-width:440px}
+.kx-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-size:16.5px;font-weight:800;font-family:'IBM Plex Sans Arabic'}
+.kx-btn--gold{background:linear-gradient(135deg,#f8e6ae,#e3c268 38%,#c39a3c 62%,#f2d99a);color:#17130a;box-shadow:0 14px 34px -16px rgba(227,194,104,.85)}
+.kx-btn--ghost{border:1px solid rgba(227,194,104,.45);color:#f8e6ae;background:rgba(227,194,104,.06)}
+.kx-strip{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 20px;padding:13px 16px;font-size:13px;color:#b9b1a1;border-top:1px solid rgba(227,194,104,.16);border-bottom:1px solid rgba(227,194,104,.16);background:linear-gradient(180deg,rgba(227,194,104,.05),transparent);width:100%;font-weight:600}
+.kx-strip b{color:#f6f1e6}
+.kx-dot{width:5px;height:5px;border-radius:50%;background:#9d7726}
+.kx-open{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#f6f1e6}
+.kx-open i{width:8px;height:8px;border-radius:50%;background:#6fcf8b;animation:kx-pulse 2.4s infinite}
+@keyframes kx-pulse{0%{box-shadow:0 0 0 0 rgba(111,207,139,.55)}70%{box-shadow:0 0 0 8px rgba(111,207,139,0)}100%{box-shadow:0 0 0 0 rgba(111,207,139,0)}}
+.kx-branch{position:relative;z-index:2;display:flex;justify-content:center;padding-bottom:30px}
+body{font-family:'IBM Plex Sans Arabic','Cairo',sans-serif}
+.sec-head h2,.cat-title h3,.branch h3{font-family:'Reem Kufi',sans-serif}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <img class="hero-photo" src="img/web/box-super-real.jpg" alt="بوكس شاورما خفايف">
-  <div class="hero-shade"></div><div class="hero-glow"></div>
-  <div class="giant">خفايف</div>
-  <div class="topbar">
-    <div class="brand">KHAFAYEF <span>RESTAURANT</span></div>
-    <a class="hotline" href="tel:01070008505">☎ 01070008505</a>
+<header class="kx-hero">
+  <div class="kx-hero__bg"><img src="img/web/tray-saytara-food.jpg" alt="شاورما خفايف"></div>
+  <div class="kx-hero__veil"></div>
+  <div class="kx-giant">خفايف</div>
+  <div class="kx-topbar">
+    <div class="kx-brand"><img src="img/web/logo-emblem.jpg" alt="لوجو خفايف"><div>خفايف<span>KHAFAYEF</span></div></div>
+    <a class="kx-call" href="tel:01070008505">☎ 01070008505</a>
   </div>
-  <div class="hero-mid">
-    <div class="word-wrap">
-      <img class="word" src="img/web/khafayef-word.png" alt="خفايف — فخر الشاورما">
-      <div class="sweep"></div>
+  <div class="kx-body">
+    <img class="kx-logo" src="img/web/logo-emblem.jpg" alt="لوجو خفايف">
+    <img class="kx-word" src="img/web/khafayef-word.png" alt="خفايف">
+    <h1 class="kx-title">فخر الشاورما</h1>
+    <p class="kx-latin">KHAFAYEF · SHAWARMA</p>
+    <p class="kx-sub">شاورما فراخ على السيخ، بوكسات وصواني، في بيلا والمنصورة.</p>
+    <div class="kx-cta">
+      <a class="kx-btn kx-btn--gold" href="#menu">شوف المنيو</a>
+      <a class="kx-btn kx-btn--ghost" id="heroWa" href="https://wa.me/201012141240" target="_blank" rel="noopener">اطلب واتساب</a>
     </div>
-    <p class="hero-sub">شاورما على أصولها… <b>في بيلا والمنصورة</b></p>
+    <div class="kx-strip">
+      <span class="kx-open"><i></i>مفتوح دلوقتي</span><span class="kx-dot"></span>
+      <span><b>2</b> فروع · بيلا والمنصورة</span><span class="kx-dot"></span>
+      <span>الطلب الموحد <b dir="ltr">01070008505</b></span>
+    </div>
   </div>
-  <div class="hero-cta">
-    <a class="btn-gold" href="#menu">شوف المنيو</a>
-    <a class="btn-ghost" href="#offers">عروض النهاردة</a>
-  </div>
-  <div class="branch-pick" id="branchPick">
+  <div class="branch-pick kx-branch" id="branchPick">
     <button data-branch="bila">فرع بيلا</button>
     <button data-branch="mansoura">فرع المنصورة</button>
   </div>
@@ -341,7 +392,7 @@ const allItems={}; MENU.forEach(c=>c.items.forEach(i=>allItems[i.id]=i)); OFFERS
 $('#mq').innerHTML=Array(2).fill(['فخر الشاورما','بيلا','المنصورة','بوكسات خفايف','صواني خفايف','تتعشي إيه من خفايف؟'].map(t=>`<span>${t} ✦</span>`).join('')).join('');
 
 /* branch */
-function setBranch(b){branch=b;localStorage.setItem('khaf-branch',b);
+function setBranch(b){branch=b;localStorage.setItem('khaf-branch',b);const hw=document.getElementById('heroWa');if(hw)hw.href='https://wa.me/'+BRANCHES[b].wa;
  document.querySelectorAll('#branchPick button').forEach(x=>x.classList.toggle('on',x.dataset.branch===b));}
 document.querySelectorAll('#branchPick button').forEach(x=>x.onclick=()=>{setBranch(x.dataset.branch);toast('طلبك هيروح '+BRANCHES[branch].name)});
 setBranch(branch);
@@ -364,12 +415,12 @@ function renderMenu(q=''){
   return `<div class="cat-block" id="cat-${i}">
    <div class="cat-title"><h3>${cleanCat(c.cat)}</h3></div>
    ${c.note?`<p class="cat-note">${c.note}</p>`:''}
-   ${items.map(it=>`<button class="item" data-open="${it.id}">
+   <div class="items-grid">${items.map(it=>`<button class="card" data-open="${it.id}">
      <img src="${it.img}" alt="${it.name}" loading="lazy">
-     <span class="info"><h4>${it.name}${it.badge?`<span class="badge">${it.badge}</span>`:''}</h4>
-     ${it.desc?`<p>${it.desc}</p>`:''}</span>
-     <span class="pr">${fmt(it.price)}<small>جنيه</small></span>
-     <span class="plus">+</span></button>`).join('')}
+     ${it.badge?`<span class="badge">${it.badge}</span>`:''}
+     <span class="shade"><h4>${it.name}</h4>
+     <span class="row"><span class="pr">${fmt(it.price)} <small>جنيه</small></span><span class="plus">+</span></span></span>
+    </button>`).join('')}</div>
   </div>`}).join('')||'<p class="sec-note">مفيش نتيجة… جرّب كلمة تانية.</p>';
  bindItems();
 }
