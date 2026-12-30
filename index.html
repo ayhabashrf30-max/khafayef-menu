@@ -154,7 +154,7 @@ footer .sig{margin-top:18px;font-size:12.5px;letter-spacing:.4px}
 @keyframes kx-kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2.5%)}}
 .kx-hero__veil{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 90% 55% at 50% 30%,rgba(227,194,104,.14),transparent 65%),linear-gradient(180deg,rgba(7,7,10,.82),rgba(7,7,10,.35) 38%,rgba(7,7,10,.55) 68%,#070707 98%)}
 .kx-giant{position:absolute;top:11svh;left:50%;transform:translateX(-50%);font-family:'Aref Ruqaa',serif;font-size:36vw;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(248,230,174,.30);pointer-events:none;user-select:none;z-index:0}
-.kx-topbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.kx-topbar{position:relative;z-index:2;display:flex;justify-content:flex-end;align-items:center;padding:18px 20px}
 .kx-brand{display:flex;align-items:center;gap:10px;font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:19px;line-height:1.15}
 .kx-brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid rgba(227,194,104,.4)}
 .kx-brand span{display:block;font-family:'IBM Plex Sans Arabic';color:#9c9384;font-size:10.5px;letter-spacing:.3em;font-weight:500}
@@ -186,16 +186,14 @@ body{font-family:'IBM Plex Sans Arabic','Cairo',sans-serif}
 <header class="kx-hero">
   <div class="kx-hero__bg"><img src="img/web/tray-saytara-food.jpg" alt="شاورما خفايف"></div>
   <div class="kx-hero__veil"></div>
-  <div class="kx-giant">خفايف</div>
-  <div class="kx-topbar">
-    <div class="kx-brand"><img src="img/web/logo-emblem.jpg" alt="لوجو خفايف"><div>خفايف<span>KHAFAYEF</span></div></div>
+    <div class="kx-topbar">
+    
     <a class="kx-call" href="tel:01070008505">☎ 01070008505</a>
   </div>
   <div class="kx-body">
     <img class="kx-logo" src="img/web/logo-emblem.jpg" alt="لوجو خفايف">
     <img class="kx-word" src="img/web/khafayef-word.png" alt="خفايف">
-    <h1 class="kx-title">فخر الشاورما</h1>
-    <p class="kx-latin">KHAFAYEF · SHAWARMA</p>
+        <p class="kx-latin" style="font-size:15px;letter-spacing:.55em;margin-top:2px">KHAFAYEF</p>
     <p class="kx-sub">شاورما فراخ على السيخ، بوكسات وصواني، في بيلا والمنصورة.</p>
     <div class="kx-cta">
       <a class="kx-btn kx-btn--gold" href="#menu">شوف المنيو</a>
@@ -377,6 +375,7 @@ const MENU = [
  ]},
 ];
 
+MENU.splice(0,MENU.length,...MENU.filter(c=>/بوكسات|الفتة/.test(c.cat)));
 const POOL=['img/web/box-super-real.jpg','img/web/box-keif-real.jpg','img/web/tray-saytara-food.jpg','img/web/fatta-jumbo-food.jpg','img/web/mix-crispy-food.jpg','img/web/tray-azouma-food.jpg','img/web/fatta-wrap-food.jpg','img/web/offer-super.jpg','img/web/box-lamma.jpg','img/web/box-hekaya.jpg','img/web/box-batal.jpg','img/web/box-qarmasha.jpg','img/web/chicken-box.jpg','img/web/box-naghnagha.jpg','img/web/tray-qarmasha.jpg','img/web/tray-fatta-family.jpg','img/web/fatta-offer-food.jpg','img/web/box-keif.jpg'];
 MENU.forEach((c,ci)=>c.items.forEach((it,ii)=>{it.img=POOL[(ci*3+ii)%POOL.length]}));
 const OFFER_IMG={of1:'img/web/box-keif.jpg',of2:'img/web/offer-mixawy.jpg',of3:'img/web/offer-super.jpg',of4:'img/web/tray-saytara.jpg',of5:'img/web/tray-azouma.jpg',of6:'img/web/tray-qarmasha.jpg',of7:'img/web/fatta-wrap.jpg'};
