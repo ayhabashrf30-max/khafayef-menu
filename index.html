@@ -81,15 +81,15 @@ section{padding:56px 20px 10px;max-width:1060px;margin:auto}
 .cat-title h3{font-family:'Aref Ruqaa',serif;font-size:clamp(28px,6.5vw,40px);line-height:1.3}
 .cat-title::after{content:'';flex:1;height:1px;background:var(--line)}
 .cat-note{color:var(--mut);font-weight:600;font-size:14.5px;margin-bottom:14px}
-.item{display:flex;gap:15px;align-items:center;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.06);width:100%;text-align:right}
-.item img{width:74px;height:74px;border-radius:16px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line)}
+.item{display:flex;gap:15px;align-items:center;padding:17px 2px;border-bottom:1px solid rgba(255,255,255,.06);width:100%;text-align:right}
+.item img{width:82px;height:82px;border-radius:16px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line)}
 .item .info{flex:1;min-width:0}
 .item h4{font-size:17.5px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge{font-size:11.5px;background:var(--gold);color:#1a1200;font-weight:900;padding:2px 9px;border-radius:999px}
 .item p{color:var(--mut);font-size:13.5px;font-weight:600;line-height:1.65;margin-top:2px}
 .item .pr{font-size:21px;font-weight:900;color:var(--gold2);white-space:nowrap}
 .item .pr small{display:block;font-size:11px;color:var(--mut);font-weight:700;text-align:center}
-.plus{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold2);font-size:22px;font-weight:800;line-height:1;flex:0 0 auto}
+.plus{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold2);font-size:24px;font-weight:600;line-height:1;flex:0 0 auto;display:grid;place-items:center;padding:0 0 3px}
 .plus:active{background:var(--gold);color:#1a1200}
 /* menu photos */
 .menu-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -120,7 +120,7 @@ footer .sig{margin-top:18px;font-size:12.5px;letter-spacing:.4px}
 .chip.on{background:var(--gold);color:#1a1200;border-color:var(--gold)}
 .qty-row{display:flex;justify-content:space-between;align-items:center;margin:22px 0}
 .qty{display:flex;align-items:center;gap:18px;font-size:21px;font-weight:900}
-.qty button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold2);font-size:22px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold2);font-size:24px;display:grid;place-items:center;padding:0 0 3px;line-height:1}
 .big-add{width:100%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1200;font-weight:900;font-size:17.5px;padding:17px;border-radius:999px}
 .cart-line{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);align-items:center}
 .cart-line b{font-size:16px}
@@ -326,6 +326,8 @@ const MENU = [
  ]},
 ];
 
+const POOL=['img/web/box-super-real.jpg','img/web/box-keif-real.jpg','img/web/tray-saytara-food.jpg','img/web/fatta-jumbo-food.jpg','img/web/mix-crispy-food.jpg','img/web/tray-azouma-food.jpg','img/web/fatta-wrap-food.jpg','img/web/offer-super.jpg','img/web/box-lamma.jpg','img/web/box-hekaya.jpg','img/web/box-batal.jpg','img/web/box-qarmasha.jpg','img/web/chicken-box.jpg','img/web/box-naghnagha.jpg','img/web/tray-qarmasha.jpg','img/web/tray-fatta-family.jpg','img/web/fatta-offer-food.jpg','img/web/box-keif.jpg'];
+MENU.forEach((c,ci)=>c.items.forEach((it,ii)=>{it.img=POOL[(ci*3+ii)%POOL.length]}));
 const OFFER_IMG={of1:'img/web/box-keif.jpg',of2:'img/web/offer-mixawy.jpg',of3:'img/web/offer-super.jpg',of4:'img/web/tray-saytara.jpg',of5:'img/web/tray-azouma.jpg',of6:'img/web/tray-qarmasha.jpg',of7:'img/web/fatta-wrap.jpg'};
 OFFERS.forEach(o=>{if(OFFER_IMG[o.id])o.img=OFFER_IMG[o.id]});
 
